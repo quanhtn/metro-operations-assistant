@@ -29,7 +29,7 @@ Data for an agent that helps metro control-centre staff check equipment, find pr
 | --- | --- | --- | --- |
 | `services.json` | 15 | Equipment status. `mock_behaviour` makes some calls time out, fail once or return bad data | Synthetic |
 | `procedures.md` | 20 | Fault procedures with severity rules, one per `## ID \| Title` section | Synthetic |
-| `history.jsonl` | 30 | Delay statistics per fault type | Real, summarised |
+| `history.jsonl` | 30 | Delay statistics per fault type | Real, summarised from [Toronto Subway Delay Data on Kaggle](https://www.kaggle.com/datasets/jsun13/toronto-subway-delay-data) |
 | `eval/objectives.jsonl` | 15 | Operator requests with the expected outcome, used while writing the prompt | Synthetic |
 | `eval/objectives_unseen.jsonl` | 9 | More requests; the first 8 were not used while improving the agent | Synthetic |
 | `eval/search_queries.jsonl` | 33 | Queries with the document that should be found | Synthetic |

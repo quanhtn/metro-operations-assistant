@@ -372,8 +372,8 @@ The split is the better choice when more tools need the lookup, such as maintena
 
 ## Links
 
-| Item | Location |
+| Item | GitHub link |
 | --- | --- |
 | Code | [https://github.com/quanhtn/metro-operations-assistant](https://github.com/quanhtn/metro-operations-assistant) |
-| Mock dataset | Hugging Face: *to be added* |
-| Postman collection | `docs/postman_collection.json` |
+| Mock dataset | [https://github.com/quanhtn/metro-operations-assistant/tree/main/data](https://github.com/quanhtn/metro-operations-assistant/tree/main/data) |
+| Postman collection | [https://github.com/quanhtn/metro-operations-assistant/blob/main/docs/postman_collection.json](https://github.com/quanhtn/metro-operations-assistant/blob/main/docs/postman_collection.json) |
