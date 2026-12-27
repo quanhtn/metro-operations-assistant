@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro Operations Assistant</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f4f6f8, #12171d); --panel: light-dark(#fff, #1a2129); --line: light-dark(#d9dfe5, #2d3742);
+    --text: light-dark(#18222c, #e6ebf0); --muted: light-dark(#5b6875, #97a4b1); --accent: light-dark(#0b6275, #55b8cc);
+    --on-accent: light-dark(#fff, #0c1a1e); --warn: light-dark(#8f5200, #f0b35a); --warn-bg: light-dark(#fff6e5, #2b2416);
+    --bad: light-dark(#b3261e, #ff9d94); --good: light-dark(#1c6b3a, #7fd09a);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100dvh; display: grid; grid-template: auto 1fr / 260px 1fr; background: var(--bg);
+         color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  header { grid-column: 1 / -1; display: flex; gap: 12px; align-items: baseline; padding: 12px 20px;
+           background: var(--panel); border-bottom: 1px solid var(--line); }
+  h1 { font-size: 17px; margin: 0; } header span { color: var(--muted); font-size: 13px; }
+  #health { margin-left: auto; color: var(--warn); }
+  nav { border-right: 1px solid var(--line); padding: 12px; overflow-y: auto; }
+  nav button { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+  nav .session { background: none; color: var(--text); border-color: transparent; font-weight: 400; }
+  nav .session:hover, nav .session[aria-current=true] { background: var(--panel); border-color: var(--line); }
+  nav small { display: block; }
+  main { display: grid; grid-template-rows: 1fr auto; min-height: 0; min-width: 0; }
+  #runs { overflow-y: auto; padding: 20px; } #runs > *, form > div { max-width: 780px; margin-inline: auto; }
+  article { margin-bottom: 28px; }
+  .objective { font-weight: 600; font-size: 16px; margin: 0 0 6px; }
+  .answer { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; }
+  small, summary, .empty { color: var(--muted); font-size: 13px; }
+  .completed { color: var(--good); } .failed, .limit_exceeded { color: var(--bad); } .awaiting_approval { color: var(--warn); }
+  details { margin-top: 6px; } summary { cursor: pointer; }
+  ol { list-style: none; margin: 6px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); }
+  li { margin-bottom: 6px; } li.problem { color: var(--bad); }
+  pre { margin: 4px 0; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+        font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow-y: auto; }
+  .draft { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--warn); border-radius: 8px; background: var(--warn-bg); }
+  .draft.decided { border-color: var(--line); background: var(--panel); }
+  .draft h2 { font-size: 15px; margin: 2px 0 6px; } .draft p { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; } .actions input { flex: 1 1 220px; }
+  form { padding: 12px 20px 16px; border-top: 1px solid var(--line); background: var(--panel); }
+  form > div { display: flex; gap: 8px; } form input { flex: 1; min-width: 0; }
+  button, input { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); }
+  input { background: var(--bg); color: var(--text); }
+  button { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600; cursor: pointer; }
+  button.plain { background: none; color: var(--text); border-color: var(--line); }
+  button:disabled, input:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #error { color: var(--bad); margin: 0 auto 6px; } #error:empty { display: none; }
+  @media (max-width: 700px) {
+    body { grid-template: auto auto 1fr / 1fr; } nav { max-height: 150px; border: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+
+<header><h1>Metro Operations Assistant</h1><span>Fictional metro</span><span id="health"></span></header>
+<nav aria-label="Sessions"><button id="new">New session</button><div id="sessions"></div></nav>
+<main>
+  <section id="runs" aria-live="polite"></section>
+  <form id="ask">
+    <p id="error" role="alert"></p>
+    <div><input id="message" aria-label="Your request" maxlength="2000" autocomplete="off" required
+      placeholder="Platform doors at Station 5 aren't closing properly"><button id="send">Send</button></div>
+  </form>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const LABELS = { running: "Working…", awaiting_approval: "Waiting for your decision", completed: "Completed",
+                 failed: "Failed", limit_exceeded: "Limit reached" };
+let current = location.hash.slice(1) || null, drawnSessions = "", drawnRuns = "", sending = false, finished = {}, opened = new Set();
+
+// All text is set as text, never as HTML, because it can come from the model or from users.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c != null));
+  return node;
+}
+
+async function api(path, body) {
+  const response = await fetch(path, body && { method: "POST", body: JSON.stringify(body),
+                                               headers: { "Content-Type": "application/json" } });
+  const data = await response.json();
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "That request was not accepted.");
+  return data;
+}
+
+function describe({ type, payload: p }) {
+  switch (type) {
+    case "run_started": return "Request received";
+    case "model_reply": return p.tool_calls.length ? `Agent chose: ${p.tool_calls.map(c => c.name).join(", ")}` : "Agent replied";
+    case "service_match": return `Equipment search for “${p.phrase}”: ${p.services.join(", ") || p.result}`;
+    case "rerank": return `Reranked ${p.document_kind} results`;
+    case "search": return `Found ${p.document_kind}: ${p.returned.join(", ") || "nothing"}`;
+    case "tool_result": return `${p.tool} finished`;
+    case "tool_error": return `${p.tool} failed: ${p.error}`;
+    case "fallback": return `Search continued without the ${p.component} model`;
+    case "invalid_tool_output": return `${p.tool} returned invalid data`;
+    case "malformed_reply": return `Unusable reply from the model (${p.in_a_row} in a row)`;
+    case "proposal_refused": return p.reasons[0];
+    case "answer_sent_back": return `Answer sent back: ${p.reason}`;
+    case "approval_requested": return "Draft sent to the operator";
+    case "approval_decided": return `Operator ${p.decision} the draft`;
+    case "run_finished": return `Run ended: ${LABELS[p.status]}`;
+    default: return type.replaceAll("_", " ");
+  }
+}
+
+function toggle(key, open, ...content) {
+  const node = el("details", { open: opened.has(key) || open }, ...content);
+  node.addEventListener("toggle", () => node.open ? opened.add(key) : opened.delete(key));
+  return node;
+}
+
+function draftCard(run, a) {
+  const pending = a.decision === "pending";
+  const card = el("div", { className: `draft ${pending ? "" : "decided"}` },
+    el("small", {}, `${pending ? "Draft incident" : a.incident_id || `Draft ${a.decision}`} · severity ${a.draft.severity}`),
+    el("h2", {}, a.draft.title), el("p", {}, a.draft.description));
+  if (a.note) card.append(el("small", {}, `Your note: ${a.note}`));
+  if (pending) {
+    const note = el("input", { placeholder: "Reason, if you reject it", maxLength: 500, ariaLabel: "Reason for rejecting" });
+    const decide = decision => act(async () => {
+      buttons.forEach(b => b.disabled = true);
+      try { await api(`/runs/${run.id}/approval`, { approval_id: a.id, decision, note: note.value }); }
+      catch (error) { buttons.forEach(b => b.disabled = false); throw error; }
+    });
+    const buttons = [el("button", { onclick: () => decide("approved") }, "Approve"),
+                     el("button", { className: "plain", onclick: () => decide("rejected") }, "Reject")];
+    card.append(el("div", { className: "actions" }, buttons[0], note, buttons[1]));
+  }
+  return card;
+}
+
+function runCard(run, events) {
+  const steps = events.map(e => el("li", { className: /error|malformed|invalid/.test(e.type) ? "problem" : "" },
+    toggle(`${run.id}/${e.seq}`, false, el("summary", {}, describe(e) + (e.duration_ms ? ` · ${(e.duration_ms / 1000).toFixed(1)} s` : "")),
+      el("pre", {}, JSON.stringify(e.payload, null, 2)))));
+  return el("article", {},
+    el("p", { className: "objective" }, run.objective),
+    el("small", {}, el("span", { className: run.status }, LABELS[run.status]),
+      ` · ${run.model_calls} model calls · ${run.tool_calls} tool calls · ${(run.active_ms / 1000).toFixed(1)} s`),
+    toggle(run.id, run.status === "running", el("summary", {}, `${events.length} steps`), el("ol", {}, ...steps)),
+    ...run.approvals.map(a => draftCard(run, a)),
+    run.final_answer || run.error ? el("p", { className: `answer ${run.error ? "failed" : ""}` }, run.final_answer || run.error) : null);
+}
+
+async function refresh() {
+  const wanted = current;
+  const [sessions, session] = await Promise.all([api("/chat"), wanted && api(`/chat/${wanted}`)]);
+  const runs = session ? session.runs : [];
+  const events = await Promise.all(runs.map(async r => finished[r.id] ||
+    (["completed", "failed", "limit_exceeded"].includes(r.status)
+      ? finished[r.id] = await api(`/runs/${r.id}/events`) : api(`/runs/${r.id}/events`))));
+  if (wanted !== current) return;
+  $("send").disabled = $("message").disabled = sending || runs.some(r => ["running", "awaiting_approval"].includes(r.status));
+
+  const sessionState = JSON.stringify([wanted, sessions]);
+  if (sessionState !== drawnSessions) drawSessions(sessions);
+  drawnSessions = sessionState;
+  // Redraw a conversation only when it changes itself, so a half-typed note is kept.
+  const runState = JSON.stringify([wanted, runs, events.map(e => e.length)]);
+  if (runState !== drawnRuns) drawRuns(runs, events);
+  drawnRuns = runState;
+}
+
+function drawSessions(sessions) {
+  $("sessions").replaceChildren(...sessions.map(s => el("button", { className: "session", onclick: () => open(s.id),
+    ariaCurrent: String(s.id === current) }, s.title, el("small", { className: s.last_status }, LABELS[s.last_status]))));
+}
+
+function drawRuns(runs, events) {
+  const atEnd = $("runs").scrollHeight - $("runs").scrollTop - $("runs").clientHeight < 80;
+  $("runs").replaceChildren(...(runs.length ? runs.map((r, i) => runCard(r, events[i])) : [el("p", { className: "empty" },
+    "Describe a fault or ask about equipment. The assistant checks its status and procedures. You approve any incident before it is created.")]));
+  if (atEnd) $("runs").scrollTop = $("runs").scrollHeight;
+}
+
+async function act(action) {
+  try { $("error").textContent = ""; await action(); await refresh(); }
+  catch (error) { $("error").textContent = error.message; }
+}
+
+function open(id) {
+  current = id;
+  history.replaceState(null, "", id ? `#${id}` : location.pathname);
+  return act(async () => {});
+}
+
+$("new").onclick = async () => { await open(null); $("message").focus(); };
+$("ask").onsubmit = event => {
+  event.preventDefault();
+  if (sending) return;  // a second press must not start a second run
+  sending = $("send").disabled = $("message").disabled = true;
+  act(async () => {
+    try {
+      const sent = await api("/chat", { message: $("message").value, session_id: current });
+      $("message").value = "";
+      current = sent.session_id;
+      history.replaceState(null, "", `#${current}`);
+    } finally { sending = $("send").disabled = $("message").disabled = false; }
+  });
+};
+
+(async function poll() {
+  try { await refresh(); } catch (error) { $("error").textContent = error.message; }
+  setTimeout(poll, 1000);
+})();
+api("/health").then(h => $("health").textContent = h.problem || "").catch(() => {});
+</script>
+</html>

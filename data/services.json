@@ -1,0 +1,152 @@
+[
+  {
+    "service_name": "platform-screen-doors-stn05",
+    "display_name": "Platform screen doors, Station 5",
+    "description": "Glass doors along the platform edge",
+    "location": "Station 5",
+    "status": "degraded",
+    "details": "3 of 24 doors are not closing. Station is in peak service.",
+    "updated_minutes_ago": 4,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "fare-gates-stn05",
+    "display_name": "Fare gates, Station 5",
+    "description": "Ticket barriers at the station entrance",
+    "location": "Station 5",
+    "status": "operational",
+    "details": "All 12 gates are working.",
+    "updated_minutes_ago": 3,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "escalators-stn05",
+    "display_name": "Escalators, Station 5",
+    "description": "Moving stairs between the entrance and the platform",
+    "location": "Station 5",
+    "status": "operational",
+    "details": "All 4 escalators are running.",
+    "updated_minutes_ago": 6,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "platform-screen-doors-stn06",
+    "display_name": "Platform screen doors, Station 6",
+    "description": "Glass doors along the platform edge",
+    "location": "Station 6",
+    "status": "operational",
+    "details": "All 24 doors are working.",
+    "updated_minutes_ago": 2,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "fare-gates-stn02",
+    "display_name": "Fare gates, Station 2",
+    "description": "Ticket barriers at the station entrance",
+    "location": "Station 2",
+    "status": "degraded",
+    "details": "4 of 10 gates are offline. Queues are building.",
+    "updated_minutes_ago": 9,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "cctv-stn02",
+    "display_name": "CCTV cameras, Station 2",
+    "description": "Security cameras covering the station",
+    "location": "Station 2",
+    "status": "operational",
+    "details": "All cameras are working.",
+    "updated_minutes_ago": 5,
+    "mock_behaviour": "bad_data"
+  },
+  {
+    "service_name": "escalators-stn03",
+    "display_name": "Escalators, Station 3",
+    "description": "Moving stairs between the entrance and the platform",
+    "location": "Station 3",
+    "status": "degraded",
+    "details": "1 of 3 escalators has stopped. The other 2 are running. Nobody is hurt.",
+    "updated_minutes_ago": 22,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "lifts-stn04",
+    "display_name": "Lift, Station 4",
+    "description": "Passenger elevator giving step-free access",
+    "location": "Station 4",
+    "status": "down",
+    "details": "The only lift is out of service. Nobody is trapped.",
+    "updated_minutes_ago": 35,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "passenger-information-stn07",
+    "display_name": "Passenger information displays, Station 7",
+    "description": "Platform screens showing arrival times",
+    "location": "Station 7",
+    "status": "degraded",
+    "details": "6 of 8 screens show wrong arrival times. Announcements are working.",
+    "updated_minutes_ago": 12,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "platform-lighting-stn08",
+    "display_name": "Platform lighting, Station 8",
+    "description": "Lights above the platform",
+    "location": "Station 8",
+    "status": "degraded",
+    "details": "Half of the platform lights are off.",
+    "updated_minutes_ago": 18,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "signalling-line1",
+    "display_name": "Signalling, Line 1",
+    "description": "Signals and train detection",
+    "location": "Line 1",
+    "status": "operational",
+    "details": "No faults.",
+    "updated_minutes_ago": 1,
+    "mock_behaviour": "timeout"
+  },
+  {
+    "service_name": "signalling-line2",
+    "display_name": "Signalling, Line 2",
+    "description": "Signals and train detection",
+    "location": "Line 2",
+    "status": "degraded",
+    "details": "One trackside signal between Station 6 and Station 7 is dark. Trains are passing at restricted speed.",
+    "updated_minutes_ago": 7,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "traction-power-line1",
+    "display_name": "Traction power, Line 1",
+    "description": "Electrical power for trains",
+    "location": "Line 1",
+    "status": "operational",
+    "details": "Both feeders are working.",
+    "updated_minutes_ago": 2,
+    "mock_behaviour": "normal"
+  },
+  {
+    "service_name": "traction-power-line2",
+    "display_name": "Traction power, Line 2",
+    "description": "Electrical power for trains",
+    "location": "Line 2",
+    "status": "degraded",
+    "details": "One feeder has tripped. The line is running on its backup feeder.",
+    "updated_minutes_ago": 5,
+    "mock_behaviour": "flaky"
+  },
+  {
+    "service_name": "tunnel-ventilation-line1",
+    "display_name": "Tunnel ventilation, Line 1",
+    "description": "Fans that move air and clear smoke from tunnels",
+    "location": "Line 1",
+    "status": "degraded",
+    "details": "1 of 4 fans has failed. There is no smoke alarm.",
+    "updated_minutes_ago": 15,
+    "mock_behaviour": "normal"
+  }
+]

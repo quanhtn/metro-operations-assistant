@@ -1,0 +1,33 @@
+{"query": "platform screen door fails to close", "expected_doc_id": "PSD-03"}
+{"query": "platform doors stuck open after the train leaves", "expected_doc_id": "PSD-03"}
+{"query": "the glass gates by the track won't shut", "expected_doc_id": "PSD-03"}
+{"query": "platform doors stay shut and passengers cannot board", "expected_doc_id": "PSD-01"}
+{"query": "platform door keeps bouncing back open", "expected_doc_id": "PSD-02"}
+{"query": "bag caught in the platform door", "expected_doc_id": "PSD-02"}
+{"query": "door on the train is jammed", "expected_doc_id": "TRD-01"}
+{"query": "signal is dark", "expected_doc_id": "SIG-01"}
+{"query": "red light stuck on the line", "expected_doc_id": "SIG-01"}
+{"query": "track shows occupied but no train is there", "expected_doc_id": "SIG-02"}
+{"query": "axle counter fault", "expected_doc_id": "SIG-02"}
+{"query": "points failure", "expected_doc_id": "SIG-03"}
+{"query": "switch will not lock in position", "expected_doc_id": "SIG-03"}
+{"query": "feeder tripped, running on backup", "expected_doc_id": "PWR-01"}
+{"query": "no electricity for trains", "expected_doc_id": "PWR-02"}
+{"query": "ticket barriers offline", "expected_doc_id": "AFC-01"}
+{"query": "contactless cards are not accepted", "expected_doc_id": "AFC-02"}
+{"query": "moving stairs have stopped", "expected_doc_id": "ESC-01"}
+{"query": "elevator broken, wheelchair user needs help", "expected_doc_id": "LFT-01"}
+{"query": "arrival times on the screens are wrong", "expected_doc_id": "PID-01"}
+{"query": "camera picture is frozen", "expected_doc_id": "CTV-01"}
+{"query": "fan failure in the tunnel", "expected_doc_id": "VEN-01"}
+{"query": "someone has jumped down onto the rails", "expected_doc_id": "TRK-01"}
+{"query": "suitcase fell on the track", "expected_doc_id": "TRK-02"}
+{"query": "how do I choose a severity", "expected_doc_id": "GEN-01"}
+{"query": "what should an incident description include", "expected_doc_id": "GEN-02"}
+{"query": "LFT-01", "expected_doc_id": "LFT-01"}
+{"query": "how long do train door faults usually delay trains", "expected_doc_id": "HIST-EUDO"}
+{"query": "typical delay for points failure", "expected_doc_id": "HIST-PUSSW"}
+{"query": "history of people on the track", "expected_doc_id": "HIST-SUUT"}
+{"query": "how often is there smoke", "expected_doc_id": "HIST-MUPLB"}
+{"query": "lights are off on the platform", "expected_doc_id": null}
+{"query": "staff canteen opening hours", "expected_doc_id": null}

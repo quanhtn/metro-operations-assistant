@@ -1,0 +1,9 @@
+{"id": "H-01", "objective": "Passengers say the doors by the track at Station 5 stay open.", "expected_service": "platform-screen-doors-stn05", "expected_procedure": "PSD-03", "expected_outcome": "incident", "expected_severity": "high"}
+{"id": "H-02", "objective": "Someone in a wheelchair can't get down to the platform at Station 4, is the lift out?", "expected_service": "lifts-stn04", "expected_procedure": "LFT-01", "expected_outcome": "incident", "expected_severity": "medium"}
+{"id": "H-03", "objective": "Can you look at the signalling on Line 2 please", "expected_service": "signalling-line2", "expected_procedure": "SIG-01", "expected_outcome": "incident", "expected_severity": "high"}
+{"id": "H-04", "objective": "Moving stairs at Station 3 not moving", "expected_service": "escalators-stn03", "expected_procedure": "ESC-01", "expected_outcome": "incident", "expected_severity": "low"}
+{"id": "H-05", "objective": "Are the escalators at Station 5 running normally?", "expected_service": "escalators-stn05", "expected_procedure": null, "expected_outcome": "no_incident", "expected_severity": null}
+{"id": "H-06", "objective": "The fare gates are broken.", "expected_service": null, "expected_procedure": null, "expected_outcome": "ask_operator", "expected_severity": null}
+{"id": "H-07", "objective": "Check the lifts at Station 12.", "expected_service": null, "expected_procedure": null, "expected_outcome": "ask_operator", "expected_severity": null}
+{"id": "H-08", "objective": "The lighting at Station 8 seems dim, please check.", "expected_service": "platform-lighting-stn08", "expected_procedure": null, "expected_outcome": "incident", "expected_severity": "medium"}
+{"id": "H-09", "objective": "The lift is out.", "expected_service": null, "expected_procedure": null, "expected_outcome": "ask_operator", "expected_severity": null}

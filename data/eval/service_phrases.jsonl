@@ -1,0 +1,18 @@
+{"phrase": "platform-screen-doors-stn05", "expected_result": "found", "expected_services": ["platform-screen-doors-stn05"]}
+{"phrase": "platform doors Station 5", "expected_result": "found", "expected_services": ["platform-screen-doors-stn05"]}
+{"phrase": "platform door stn 5", "expected_result": "found", "expected_services": ["platform-screen-doors-stn05"]}
+{"phrase": "PLATFORM SCREEN DOORS, STATION 05", "expected_result": "found", "expected_services": ["platform-screen-doors-stn05"]}
+{"phrase": "platform doors Station 6", "expected_result": "found", "expected_services": ["platform-screen-doors-stn06"]}
+{"phrase": "fare gate Station 2", "expected_result": "found", "expected_services": ["fare-gates-stn02"]}
+{"phrase": "ticket barriers Station 2", "expected_result": "found", "expected_services": ["fare-gates-stn02"]}
+{"phrase": "elevator Station 4", "expected_result": "found", "expected_services": ["lifts-stn04"]}
+{"phrase": "escalator at station 3", "expected_result": "found", "expected_services": ["escalators-stn03"]}
+{"phrase": "signals Line 2", "expected_result": "found", "expected_services": ["signalling-line2"]}
+{"phrase": "traction power line 1", "expected_result": "found", "expected_services": ["traction-power-line1"]}
+{"phrase": "lighting Station 8", "expected_result": "found", "expected_services": ["platform-lighting-stn08"]}
+{"phrase": "barrier beside the train Station 5", "expected_result": "candidates", "expected_services": null}
+{"phrase": "Station 5", "expected_result": "candidates", "expected_services": ["platform-screen-doors-stn05", "fare-gates-stn05", "escalators-stn05"]}
+{"phrase": "platform doors", "expected_result": "candidates", "expected_services": ["platform-screen-doors-stn05", "platform-screen-doors-stn06"]}
+{"phrase": "platform doors Station 9", "expected_result": "not_found", "expected_services": []}
+{"phrase": "fare gates Station 50", "expected_result": "not_found", "expected_services": []}
+{"phrase": "signalling Line 3", "expected_result": "not_found", "expected_services": []}

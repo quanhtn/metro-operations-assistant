@@ -1,0 +1,34 @@
+# Settings and secrets
+.env
+.env.*
+!.env.example
+
+# App databases
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Downloaded source data and models
+data/raw/
+.cache/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs, editors and operating systems
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local working files
+.archify/
+.claude/
