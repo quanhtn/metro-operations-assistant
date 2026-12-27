@@ -53,16 +53,20 @@ Other paths:
 
 Search follows the standard hybrid retrieval structure: keyword and embedding search, then a reranker.
 
-LangChain provides the general parts. The harness adds the rules that make it safe for this job.
+**What the harness controls.** The model only decides what to do next. The harness surrounds it and controls everything
+else:
 
-| Job | From LangChain | Added by the harness |
-| --- | --- | --- |
-| Agent loop | `create_agent` | Prompt, tools and run states |
-| Approval | `HumanInTheLoopMiddleware` and saved checkpoints | Saved drafts, one decision per draft, a limit on rejections |
-| Tool failures | `ToolRetryMiddleware` | Timeouts, output checks and duplicate protection |
-| Limits | `ModelCallLimitMiddleware`, `ToolCallLimitMiddleware` | Time limit |
-| Model mistakes | | Checks on every reply before any tool runs |
-| Traces | LangSmith (optional) | Trace table, timeline and JSON logs |
+| Control | What the harness decides |
+| --- | --- |
+| Input | What the model sees: the prompt, three tools and the last five requests and answers |
+| Actions | Which tool calls can run, after it checks every model reply |
+| Approval | When an incident can be created: only after the operator approves the saved draft |
+| Failures | When to retry, when to stop, and when to report "unknown" |
+| Limits | How many model calls, how many tool calls and how much time a run can use |
+| Records | What is saved: every step, decision and error |
+
+LangChain supplies the agent loop, the approval pause, retries and call limits. The harness configures them and adds its own
+checks.
 
 ## 4. Agent loop and state
 
