@@ -336,16 +336,17 @@ These limits come from the design. Sections 10.1 and 10.2 give two improvements 
 | --- | --- | --- |
 | Many users | Runs start in parallel, but they share one local model and one SQLite database. They do not know about each other, so two reports of one fault can create two incidents | A job queue with several workers, a model server that handles requests in batches, and PostgreSQL. Before a draft, look for an open incident on the same equipment |
 | Several faults in one request | The agent drafts one incident at a time, and each draft waits for the one before it | Draft all incidents in parallel and show them on one screen, with a separate decision for each |
-| Choosing a procedure | Search always returns its closest match, so the model decides if it fits | A separate step that checks the match and can answer "none fits" |
 | Checking answers | The harness checks the steps that the model took, not every fact in its text | Compare the numbers and names in a draft with the tool results |
 | Waiting for approval | The status can change while a draft waits | Read the status again just before creation, and warn the operator if it changed |
 | Test cases | A language model scaffolded the agent test requests. Most are happy cases with clear, well-formed wording | Collect real operator requests, and add typing errors, slang, mixed languages and misleading input |
 
-### 10.1 Named entity recognition for equipment search
+### 10.1 Recommendation: improve how `get_service_status` finds equipment
 
-Every word must match today, so natural wording often gives a list of candidates instead of one result. The agent then
-needs another call or a question to the operator. A named entity recognition (NER) step could extract the **equipment**,
-the **location** and the **symptom** first. The tool would then search with the equipment and the location only.
+Today, `get_service_status` finds equipment only when every word matches. Natural wording often gives a list of candidates
+instead of one result, so the agent needs another call or a question to the operator.
+
+I recommend a named entity recognition (NER) step before the search. It extracts the **equipment**, the **location** and
+the **symptom** from the operator's words. The tool then searches with the equipment and the location only.
 
 | Operator's words | Result today | With NER |
 | --- | --- | --- |
@@ -357,9 +358,8 @@ NER adds another model, and it can make mistakes. For this reason, the exact loc
 
 ### 10.2 Separate tools for lookup and status
 
-The requirements define three tools, so I put the equipment search inside `get_service_status`. This follows Anthropic's
-[guidance on writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents). Without that limit,
-the work could be split into two tools: `list_services` finds the equipment, and `get_service` reads its status.
+The requirements define three tools, so I put the equipment search inside `get_service_status`. Without that
+limit, the work could be split into two tools: `list_services` finds the equipment, and `get_service` reads its status.
 
 | | Search inside the tool (this project) | `list_services` and `get_service` |
 | --- | --- | --- |
